@@ -1,0 +1,56 @@
+[size=6][b]Steam Virtual Keyboard Fix NG[/b][/size]
+
+[size=4]Stops Skyrim from crashing to desktop when you close the Steam on-screen / floating gamepad keyboard.[/size]
+
+[line]
+
+[size=5][b]The problem[/b][/size]
+If you play with a controller through Steam (Big Picture, Game Mode, Steam Deck, or the desktop Steam overlay), opening a text field pops up Steam's floating keyboard. The instant you [b]close[/b] that keyboard, the game hard-crashes to desktop.
+
+In a crash log it looks like this:
+[list]
+[*][b]EXCEPTION_ACCESS_VIOLATION[/b] — "tried to execute memory at 0x0"
+[*]The Steam callback path (steam_api64 / steamclient64) on the stack
+[*]Relevant object: [b]BSWin32SystemUtility[/b] / [i]FloatingGamepadTextInputDismissed[/i]
+[/list]
+It's a vanilla-engine bug in how the game wires up Steam's keyboard-dismissed callback — not a mod conflict — and it reproduces every single time.
+
+[size=5][b]The fix[/b][/size]
+A lightweight SKSE plugin that intercepts the per-frame Steam callback pump and prevents the broken "keyboard dismissed" callback from firing, so the game no longer crashes when the keyboard closes.
+
+[size=5][b]Which file do I download?[/b][/size]
+[list]
+[*][b]Always-On (main file)[/b] — fixes the crash everywhere: desktop with a controller [i]and[/i] Big Picture / Steam Deck. Pick this if unsure.
+[*][b]Big Picture Only[/b] — only engages in Big Picture / Game Mode (the original mod's behaviour). For Steam Deck purists who want Steam callbacks left untouched during desktop play.
+[/list]
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*]SKSE64
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url]
+[/list]
+
+[size=5][b]Compatibility[/b][/size]
+[list]
+[*]Skyrim SE/AE [b]1.6.1170[/b] (built on CommonLibSSE-NG; works across 1.6.x via Address Library).
+[*]Safe to install or remove at any time — it only hooks a Steam function, touches no saves, no plugins, no records.
+[*]No conflicts with other mods.
+[/list]
+
+[size=5][b]Installation[/b][/size]
+Install with your mod manager (MO2 / Vortex) and enable it. That's it.
+
+[size=5][b]Known limitation[/b][/size]
+The fix arms after a save loads, so it does [b]not[/b] cover the keyboard on the [b]main menu[/b] (Steam handles login there under the hood). Avoid opening the Steam keyboard at the main menu; in-game you're covered.
+
+[size=5][b]A note on behaviour[/b][/size]
+While a save is loaded, the plugin suppresses Steam's per-frame callback pump (that pump is what dispatches the crashing callback). The only practical side effect is that Steam achievement [i]confirmations[/i] may appear with a slight delay. The Steam overlay, screenshots and Shift-Tab are unaffected.
+
+[size=5][b]Credits[/b][/size]
+[list]
+[*][b]maniman303[/b] — original [i]SteamKeyboardFixNG[/i] and the fix itself. This is a rebuild of that mod (which was removed from Nexus), released under its MIT licence with full credit.
+[*]Built on [url=https://github.com/CharmedBaryon/CommonLibSSE-NG]CommonLibSSE-NG[/url] and [url=https://github.com/TsudaKageyu/minhook]MinHook[/url].
+[/list]
+
+[size=5][b]Source[/b][/size]
+Open source (MIT). Full source and build instructions: [url=https://github.com/ZarifS/skyrim-steam-keyboard-fix-ng]github.com/ZarifS/skyrim-steam-keyboard-fix-ng[/url]

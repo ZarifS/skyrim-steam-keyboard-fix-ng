@@ -1,0 +1,11 @@
+{
+    "name": "steam-keyboard-fix-ng",
+    "version-string": "1.0.0",
+    "description": "Steam floating-gamepad-keyboard dismiss-crash workaround (SKSE plugin)",
+    "dependencies": [
+        "spdlog",
+        "rapidcsv",
+        "minhook"
+    ],
+    "builtin-baseline": "371d1f7a6c3eb391037e9c2bcddf0bec85675bf1"
+}

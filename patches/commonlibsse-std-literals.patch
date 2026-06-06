@@ -1,0 +1,13 @@
+diff --git a/cmake/CommonLibSSE.cmake b/cmake/CommonLibSSE.cmake
+index c8e4662..851ffa6 100644
+--- a/cmake/CommonLibSSE.cmake
++++ b/cmake/CommonLibSSE.cmake
+@@ -109,6 +109,8 @@ function(target_commonlibsse_properties TARGET)
+             "#include \"REL/Relocation.h\"\n"
+             "#include \"SKSE/SKSE.h\"\n"
+             "\n"
++            "using namespace std::literals;\n"
++            "\n"
+             "SKSEPluginInfo(\n"
+             "    .Version = ${commonlibsse_plugin_version},\n"
+             "    .Name = \"${commonlibsse_plugin_name}\"sv,\n"
